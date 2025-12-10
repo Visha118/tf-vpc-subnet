@@ -71,25 +71,25 @@ resource "aws_internet_gateway" "main" {
 # why create a security group? -- because using default security group, I am not able to connect to ec2 instance.
 # reason - the default security group inbound rule only allows the traffic from the resources that are using the same default security group, NOT from the internet/public ip from the internet.
 resource "aws_security_group" "main" {
-  name = "tf-vpc-subnet-sg"
+  name        = "tf-vpc-subnet-sg"
   description = "Allow SSH access"
-  vpc_id = aws_vpc.main.id
+  vpc_id      = aws_vpc.main.id
 
   ingress {
     description = "SSH from any public IP"
-    from_port = 22
-    to_port = 22
-    protocol = "tcp"
+    from_port   = 22
+    to_port     = 22
+    protocol    = "tcp"
     cidr_blocks = ["0.0.0.0/0"]
   }
 
   egress {
-    from_port = 0
-    to_port = 0
-    protocol = "-1"
-    cidr_blocks = [ "0.0.0.0/0" ]
+    from_port   = 0
+    to_port     = 0
+    protocol    = "-1"
+    cidr_blocks = ["0.0.0.0/0"]
   }
-  
+
   tags = {
     Name = "tf-vpc-subnet"
   }
@@ -102,8 +102,8 @@ resource "aws_instance" "main" {
   ami           = "ami-068c0051b15cdb816"
   instance_type = "t2.micro" #what is t2.micro meaning? #Hardware configuration - 1 vCPU, 1 GiB Memory
 
-  subnet_id = aws_subnet.main.id
-  key_name  = aws_key_pair.main.key_name
+  subnet_id       = aws_subnet.main.id
+  key_name        = aws_key_pair.main.key_name
   security_groups = [aws_security_group.main.id]
 
   tags = {
